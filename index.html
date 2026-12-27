@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navigation Tab Menu Vol. 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body data-accent="home">
+
+  <div class="ambient" aria-hidden="true">
+    <span class="ambient-glow"></span>
+    <span class="ambient-dots"></span>
+  </div>
+
+  <header class="stage-header">
+    <span class="kbd-hint">
+      <kbd>←</kbd> <kbd>→</kbd> switch tabs
+    </span>
+  </header>
+
+  <main class="dock-stage">
+    <!-- Floating Spotlight Dock / Pill Bar -->
+    <nav class="spotlight-nav" id="spotlightNav" aria-label="Main Navigation">
+      <div class="nav-track" role="tablist" aria-label="Sections">
+        <!-- Single sliding glowing indicator pill + beam -->
+        <span class="active-pill" id="activePill" aria-hidden="true">
+          <span class="indicator-bar"></span>
+          <span class="spotlight-beam"></span>
+          <span class="scan-line" id="scanLine"></span>
+        </span>
+
+        <!-- Tab 1: Home -->
+        <button
+          type="button"
+          class="nav-btn active"
+          id="tab-home"
+          role="tab"
+          aria-selected="true"
+          tabindex="0"
+          data-tab="home"
+          aria-label="Home"
+        >
+          <svg class="nav-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          <span class="nav-label">Home</span>
+        </button>
+
+        <!-- Tab 2: Favorites -->
+        <button
+          type="button"
+          class="nav-btn"
+          id="tab-heart"
+          role="tab"
+          aria-selected="false"
+          tabindex="-1"
+          data-tab="heart"
+          aria-label="Favorites"
+        >
+          <svg class="nav-icon icon-heart" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+          </svg>
+          <span class="nav-label">Saved</span>
+        </button>
+
+        <!-- Tab 3: Create -->
+        <button
+          type="button"
+          class="nav-btn"
+          id="tab-plus"
+          role="tab"
+          aria-selected="false"
+          tabindex="-1"
+          data-tab="plus"
+          aria-label="Create new"
+        >
+          <svg class="nav-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5"></circle>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+          </svg>
+          <span class="nav-label">Create</span>
+        </button>
+
+        <!-- Tab 4: Profile -->
+        <button
+          type="button"
+          class="nav-btn"
+          id="tab-profile"
+          role="tab"
+          aria-selected="false"
+          tabindex="-1"
+          data-tab="profile"
+          aria-label="Profile"
+        >
+          <svg class="nav-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span class="nav-label">Profile</span>
+        </button>
+
+        <!-- Tab 5: Notifications -->
+        <button
+          type="button"
+          class="nav-btn"
+          id="tab-bell"
+          role="tab"
+          aria-selected="false"
+          tabindex="-1"
+          data-tab="bell"
+          aria-label="Notifications"
+        >
+          <svg class="nav-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path>
+            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>
+          </svg>
+          <span class="badge-dot" id="notifBadge" aria-hidden="true"></span>
+          <span class="nav-label">Alerts</span>
+        </button>
+      </div>
+    </nav>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+
+</html>
